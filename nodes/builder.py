@@ -9,7 +9,7 @@ import subprocess
 
 
 def run_command(command, cwd):
-    """Выполняет команду в заданной директории"""
+    """Runs a shell command in the given directory"""
     try:
         result = subprocess.run(command, cwd=cwd, shell=True, capture_output=True, text=True)
         success = result.returncode == 0
@@ -72,6 +72,6 @@ builder = StateGraph(MessagesState)
 builder.add_node("build_project_node", build_project_node)
 
 builder.add_edge(START, "build_project_node")
-builder.add_edge("build_project_node", END)  # или deploy, или test
+builder.add_edge("build_project_node", END)  # or deploy, or test
 
 build_project_graph = builder.compile()

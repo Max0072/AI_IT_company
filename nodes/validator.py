@@ -82,6 +82,6 @@ builder = StateGraph(MessagesState)
 builder.add_node("validator", validator_node)
 
 builder.add_edge(START, "validator")
-builder.add_edge("validator", END)  # или deploy, или test
+builder.add_edge("validator", END)  # or deploy, or test
 
 validator_graph = builder.compile()
